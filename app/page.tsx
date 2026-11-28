@@ -1,44 +1,93 @@
-'use client'
+import { GitBranch, Mail, MapPin, Layers, ListTodo, Users, Terminal, Database, Workflow } from 'lucide-react'
 
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Mail, MapPin, Moon, Sun } from 'lucide-react'
-
+const github = 'https://github.com/x13-4zur3'
+const email = 'xie.4zur3@hotmail.com'
 const projects = [
-  { number: '01', type: 'Web app', title: 'Productivity', description: 'A focused tool combining daily journaling with lightweight task management.', tags: ['JavaScript', 'UX'], href: 'https://github.com/x13-4zur3/productivity' },
-  { number: '02', type: 'Community platform', title: 'Community Website', description: 'A responsive Nepali community website built for clarity and discoverability.', tags: ['Next.js', 'TypeScript', 'Tailwind CSS'], href: 'https://github.com/x13-4zur3/communitywebsite' },
-  { number: '03', type: 'Discord casino bot', title: 'Chinese-spy', description: 'A Python Discord bot with virtual-chip games, moderation, slash commands, and server logging.', tags: ['Python', 'Discord.py', 'SQLite'], href: 'https://github.com/x13-4zur3/Chinese-spy' },
-  { number: '04', type: 'Backend / data', title: 'Content Aggregator', description: 'A Python application that collects, transforms, and serves online content through scraping, automation, and data-processing workflows.', tags: ['Python', 'Automation', 'Data'], href: 'https://github.com/x13-4zur3' },
-  { number: '05', type: 'REST API', title: 'Flask + MongoDB API', description: 'A backend API with RESTful endpoints, MongoDB integration, and clean communication between application components.', tags: ['Flask', 'MongoDB', 'REST'], href: 'https://github.com/x13-4zur3' },
+  { title: 'Productivity', type: 'Web app', description: 'A daily journal and to-do list in one place, for planning the day and reflecting on it afterward.', tags: ['JavaScript', 'UX'], repo: 'productivity', icon: ListTodo, color: 'lime' },
+  { title: 'Community Website', type: 'Community platform', description: 'A responsive website that helps visitors find information about a Nepali community.', tags: ['Next.js', 'TypeScript', 'Tailwind CSS'], repo: 'communitywebsite', icon: Users, color: 'lilac' },
+  { title: 'Chinese-spy', type: 'Discord bot', description: 'A Python bot that combines virtual-chip games with moderation, slash commands, and server logging.', tags: ['Python', 'Discord.py', 'SQLite'], repo: 'Chinese-spy', icon: Terminal, color: 'blue' },
+  { title: 'Content Aggregator', type: 'Data automation', description: 'Python workflows that collect online content from multiple sources and transform it into a centralized dataset.', tags: ['Python', 'Automation', 'Data'], icon: Workflow, color: 'blue' },
+  { title: 'Flask + MongoDB API', type: 'Backend', description: 'A REST API with Flask endpoints and MongoDB persistence.', tags: ['Flask', 'MongoDB', 'REST'], icon: Database, color: 'lime' },
+  { title: 'Analytics Dashboard', type: 'Data visualization', description: 'Processed datasets with Pandas and used Matplotlib charts to turn the results into reports.', tags: ['Python', 'Pandas', 'Matplotlib'], icon: Layers, color: 'lilac' },
 ]
 
 export default function Page() {
-  const [light, setLight] = useState(false)
-  const [projectFilter, setProjectFilter] = useState('All')
-  const projectTypes = ['All', ...Array.from(new Set(projects.map((project) => project.type)))]
-  const visibleProjects = projectFilter === 'All' ? projects : projects.filter((project) => project.type === projectFilter)
-  useEffect(() => {
-    const updateScrollMotion = () => {
-      document.querySelectorAll<HTMLElement>('.reveal').forEach((element) => {
-        const bounds = element.getBoundingClientRect()
-        const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.9 - bounds.top) / (window.innerHeight * 0.72)))
-        element.style.setProperty('--scroll-progress', progress.toFixed(3))
-      })
-    }
-    updateScrollMotion()
-    window.addEventListener('scroll', updateScrollMotion, { passive: true })
-    window.addEventListener('resize', updateScrollMotion)
-    return () => { window.removeEventListener('scroll', updateScrollMotion); window.removeEventListener('resize', updateScrollMotion) }
-  }, [])
-  return <div className={light ? 'theme-light app-theme' : 'app-theme'}><main className="shell" id="top">
-    <header className="header"><a className="brand" href="#top"><span className="logo-four">4</span><span>Azure (x13)</span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button className="theme-button" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} title={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon /> : <Sun />}</button></header>
-    <section className="hero"><div className="hero-copy"><p className="eyebrow">SOFTWARE DEVELOPER + 3D ARTIST</p><h1>Building <em>playable</em><br />worlds &amp; useful<br /><strong>systems.</strong></h1><p className="lead">I&apos;m Azure (x13), a developer and digital artist based in Ottawa, creating memorable experiences across games, the web, and everything in between.</p><div className="actions"><a className="button" href="#work">Explore selected work <ArrowUpRight /></a><a href="mailto:xie.4zur3@hotmail.com">Let&apos;s talk ↗</a></div></div><div className="orb-art" aria-hidden="true"><div className="orb-core" /><div className="ring ring-a" /><div className="ring ring-b" /><span>OTT / 45.4215° N</span></div></section>
-    <section className="availability-bar reveal"><span className="status-dot" /> Currently open to internships, junior roles, and selected freelance work <a href="#contact">Let&apos;s connect <ArrowUpRight /></a></section><section className="signal reveal"><div><b>01</b><strong>Ship with intent</strong><span>From first sketch to public release.</span></div><div><b>02</b><strong>Think in systems</strong><span>Solid foundations for ambitious experiences.</span></div><div><b>03</b><strong>Make it memorable</strong><span>Technical craft with a human point of view.</span></div></section>
-    <div className="marquee" aria-label="Capabilities"><div className="marquee-track">TYPESCRIPT <i>✦</i> NEXT.JS <i>✦</i> PYTHON <i>✦</i> BLENDER <i>✦</i> CLOUD SYSTEMS <i>✦</i> GAMEPLAY <i>✦</i> TYPESCRIPT <i>✦</i> NEXT.JS <i>✦</i> PYTHON <i>✦</i> BLENDER <i>✦</i> CLOUD SYSTEMS <i>✦</i> GAMEPLAY <i>✦</i></div></div>
-    <section id="work" className="section reveal"><div className="section-head"><p className="eyebrow">SELECTED WORK</p><h2>Projects with <em>a point of view.</em></h2><p>A selection of shipped work and experiments where code meets imagination.</p></div><div className="work-toolbar"><div className="filter-tabs" role="tablist" aria-label="Filter projects">{projectTypes.map((type) => <button key={type} className={projectFilter === type ? 'filter-tab active' : 'filter-tab'} onClick={() => setProjectFilter(type)} role="tab" aria-selected={projectFilter === type}>{type}</button>)}</div><span className="result-count">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}</span></div><div className="project-list">{visibleProjects.map((project) => <article className="project reveal" key={project.number}><span className="project-number">{project.number}</span><div><small>{project.type}</small><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><a href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title}`}><ArrowUpRight /></a></article>)}</div></section>
-    <section className="experience section reveal" aria-labelledby="experience-title"><div className="section-head"><p className="eyebrow">EXPERIENCE / SYSTEMS</p><h2 id="experience-title">Built for <em>scale.</em></h2><p>Technical work across gameplay, backend services, data, and cloud-ready systems.</p></div><article className="experience-feature"><div><span className="lab-index">LEAD DEVELOPER · UNREAL ENGINE RPG</span><h3>Cross-platform RPG systems</h3><p>Designed and developed extensible gameplay systems in C++ and Unreal Engine, with backend functionality in Java and Python. Integrated MongoDB for persistent data management and analytics while planning cloud-based live-update capabilities.</p></div><div className="experience-stack"><span>Unreal Engine</span><span>C++</span><span>Java</span><span>Python</span><span>MongoDB</span><span>Cloud architecture</span></div></article><div className="experience-grid"><article><span className="lab-index">DATA / VISUALIZATION</span><h3>Analytics dashboard</h3><p>Processed datasets with Pandas and created Matplotlib visualizations that turn raw information into useful reporting.</p></article><article><span className="lab-index">BACKEND / AUTOMATION</span><h3>Python workflows</h3><p>Built automation and aggregation workflows that combine information from multiple sources into centralized, manageable systems.</p></article></div></section>
-    <section id="about" className="section about reveal"><div><p className="eyebrow">ABOUT / APPROACH</p><h2>Curiosity is <em>the toolkit.</em></h2></div><div><p className="about-copy">Whether I&apos;m architecting a backend, shaping a Blender asset, or tuning the feel of an interaction, I care about the same thing: <strong>making complexity feel clear.</strong></p><p>I&apos;m based in Ottawa, Ontario and graduated from Loyalist College as a Computer Systems Technician. My work spans web applications, automation, Discord bots, cloud tooling, game systems, and 3D experiments.</p><div className="credentials"><span><MapPin /> Ottawa, ON</span><span>Computer Systems Technician · 2025</span><span>AWS · Azure · Unity</span></div><div className="compact-details"><div><b>Collaboration</b><span>Agile / Scrum · Jira · Trello · GitHub Actions · code reviews</span></div><div><b>Certified in</b><span>AWS Developer Associate · Azure Developer Associate · Unity Game Developer</span></div></div></div></section>
-    <section className="lab-section reveal" aria-labelledby="lab-title"><div className="section-head"><p className="eyebrow">THE BUILDING BLOCKS</p><h2 id="lab-title">Small details.<br /><em>Big feeling.</em></h2><p>A living snapshot of the tools, ideas, and habits I bring to every build.</p></div><div className="lab-grid"><article className="lab-card lab-card-feature"><span className="lab-index">01 / NOW</span><h3>Making software feel human.</h3><p>Turning complicated systems into clear, tactile experiences that people enjoy using.</p><div className="signal-line"><span /><span /><span /><span /><span /></div></article><article className="lab-card"><span className="lab-index">02 / STACK</span><h3>Tools I reach for</h3><div className="tool-cloud"><span>TypeScript</span><span>Next.js</span><span>Python</span><span>Unity</span><span>Blender</span><span>AWS</span></div></article><article className="lab-card"><span className="lab-index">03 / STATUS</span><h3>Open to the next chapter</h3><p>Available for internships, junior roles, freelance collaborations, and curious teams.</p><a className="text-link" href="#contact">Start a conversation <ArrowUpRight /></a></article></div></section>
-    <section id="contact" className="contact reveal" aria-labelledby="contact-title"><div className="contact-card"><p className="eyebrow">NEXT CHAPTER</p><h2 id="contact-title">Have a good <em>challenge?</em></h2><p>I&apos;m open to thoughtful projects, creative teams, and conversations about what we can make next.</p><a className="button" href="mailto:xie.4zur3@hotmail.com"><Mail /> xie.4zur3@hotmail.com</a></div></section>
-    <footer><span className="logo-four">4</span><span>Azure (x13) · Ottawa, Canada</span><a href="#top">Back to top ↑</a></footer>
-  </main></div>
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="wrap header" id="top">
+        <a className="brand" href="#top"><span aria-hidden="true">A</span> Azure <small>(x13)</small></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="github" href={github}><GitBranch size={18} aria-hidden="true" /> GitHub</a>
+      </header>
+
+      <main id="main" className="wrap">
+        <section className="hero" aria-labelledby="intro">
+          <div className="hero-copy">
+            <p className="label location"><MapPin size={16} aria-hidden="true" /> Ottawa, Canada</p>
+            <h1 id="intro">Software <em>developer.</em></h1>
+            <p className="intro">I’m Azure (x13). I build web apps, backend services, and Python tools that make everyday tasks easier.</p>
+            <div className="actions">
+              <a className="button primary" href="#work">Explore my work</a>
+              <a className="button" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" /> Email me</a>
+            </div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-window">
+              <div className="art-header"><i /><i /><i /></div>
+              <div className="art-content">
+                <span className="art-glyph">⌘</span>
+                <div className="art-lines"><i /><i /><i /><i /><i /></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section" aria-labelledby="work-title">
+          <div className="section-head">
+            <h2 id="work-title">Selected work</h2>
+            <a href={github}>All repositories on GitHub</a>
+          </div>
+          <div className="projects">
+            {projects.map(({ title, type, description, tags, repo, icon: Icon, color }) => (
+              <article className="project" key={title}>
+                <div className={`project-icon ${color}`}><Icon size={24} aria-hidden="true" /></div>
+                <p className="label">{type}</p>
+                <h3>{title}</h3>
+                <p className="description">{description}</p>
+                <ul className="tags" aria-label="Technologies">
+                  {tags.map(tag => <li key={tag}>{tag}</li>)}
+                </ul>
+                {repo && <a className="project-link" href={`${github}/${repo}`} aria-label={`View ${title} on GitHub`}><GitBranch size={16} aria-hidden="true" /> View repository</a>}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="section about" aria-labelledby="about-title">
+          <h2 id="about-title">About me</h2>
+          <div>
+            <p>I’m an Ottawa-based developer and a 2025 graduate of Loyalist College’s Computer Systems Technician program. My work spans web applications, REST APIs, automation, and data visualization.</p>
+            <p>I work with TypeScript, Next.js, and Python, and I’ve used MongoDB, SQLite, AWS, and Microsoft Azure.</p>
+          </div>
+        </section>
+
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+          <div>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <p>I’m open to internships, junior developer roles, and freelance projects.</p>
+          </div>
+          <a className="button primary" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" /> {email}</a>
+        </section>
+      </main>
+      <footer className="wrap footer">
+        <span>Azure (x13) · Ottawa, Canada</span>
+        <a href="#top">Back to top</a>
+      </footer>
+    </>
+  )
 }

@@ -1,6 +1,11 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
-export const metadata: Metadata = { title: 'Azure (x13) — Software Developer + 3D Artist', description: 'Portfolio of Azure (x13), a software developer and digital artist based in Ottawa.' }
+export const metadata: Metadata = {
+  title: 'Azure (x13) | Software Developer',
+  description: 'Azure (x13) is an Ottawa-based software developer building web apps, backend services, and Python tools.',
+}
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body>{children}</body></html> }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>
+}
