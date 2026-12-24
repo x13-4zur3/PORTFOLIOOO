@@ -41,5 +41,5 @@ I build desktop applications, web platforms, and automation tools with a focus o
 
 I'm currently open to software development and IT systems opportunities.
 
-* **Portfolio:** [portfoliooo-livid.vercel.app](https://vercel.app)
+* **Portfolio:** [portfoliooo-livid.vercel.app](https://portfoliooo-livid.vercel.app)
 * **Email:** xie.4zur3@hotmail.com
